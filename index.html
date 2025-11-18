@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>تحديد الموقع</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      background-color: #f0f0f0;
+    }
+    button {
+      padding: 15px 30px;
+      margin: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      color: white;
+    }
+    #allowBtn {
+      background-color: #4CAF50;
+    }
+    #denyBtn {
+      background-color: #f44336;
+    }
+    #demo {
+      margin-top: 30px;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h2>اضغط على Allow لتحديد موقعك:</h2>
+  <button id="allowBtn">Allow</button>
+  <button id="denyBtn">Deny</button>
+  <p id="demo"></p>
+
+  <script>
+    const demo = document.getElementById("demo");
+    const allowBtn = document.getElementById("allowBtn");
+    const denyBtn = document.getElementById("denyBtn");
+
+    allowBtn.addEventListener("click", () => {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition, showError);
+      } else {
+        demo.innerHTML = "المتصفح لا يدعم تحديد الموقع";
+      }
+    });
+
+    denyBtn.addEventListener("click", () => {
+      demo.innerHTML = "تم رفض الوصول للموقع";
+    });
+
+    function showPosition(position) {
+      demo.innerHTML = 
+        "خط العرض: " + position.coords.latitude + 
+        "<br>خط الطول: " + position.coords.longitude;
+    }
+
+    function showError(error) {
+      switch(error.code) {
+        case error.PERMISSION_DENIED:
+          demo.innerHTML = "يجب السماح بالوصول للموقع!";
+          break;
+        case error.POSITION_UNAVAILABLE:
+          demo.innerHTML = "الموقع غير متوفر.";
+          break;
+        case error.TIMEOUT:
+          demo.innerHTML = "انتهت مهلة تحديد الموقع.";
+          break;
+        case error.UNKNOWN_ERROR:
+          demo.innerHTML = "حدث خطأ غير معروف.";
+          break;
+      }
+    }
+  </script>
+</body>
+</html>
